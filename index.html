@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Homepage</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header and Navigation -->
+    <header class="header">
+        <div class="container navbar">
+            <a href="#" class="logo">Brand.</a>
+            
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="About.html">About</a>
+                <a href="Servies.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            
+            <div class="nav-cta">
+                <a href="#">Get Started</a>
+            </div>
+
+            <div class="hamburger" id="hamburger-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Menu -->
+    <nav class="mobile-menu" id="mobile-nav">
+        <a href="#" class="close-btn" id="close-menu">&times;</a>
+        <a href="index.html">Home</a>
+        <a href="About.html">About</a>
+        <a href="Servies.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="#" style="background-color: #007bff; color: #fff; text-align: center; padding: 10px 20px; border-radius: 5px;">Get Started</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Welcome to a <span class="disa">DISA</span> Hospital</h1>
+                <p>A beautiful and flexible template built with standard CSS for your next project.</p>
+                <a href="#" class="hero-btn">Explore Our Services</a>
+            </div>
+        </section>
+    </main>
+
+
+
+
+
+
+
+    
+
+
+
+<!-- Cards Section -->
+        <section class="cards-section">
+            <div class="container">
+                <h2>Our Best <span class="doctor">Doctor</span></h2>
+                <div class="carousel-container">
+                    <span class="arrow arrow-left" id="prev-btn">&#8249;</span>
+                    <div class="carousel" id="carousel">
+                        <!-- Card 1 -->
+                        <div class="card">
+                            <img src="Gemini_Generated_Image_hdf5s4hdf5s4hdf5.png" alt="David Dell" class="card-image">
+                            <h3>David Dell</h3>
+                            <p>The lorem text that contains header with having open functionality. Lorem dolor sit amet consectetur adipiscing elit.</p>
+                            <a href="#" class="card-btn">View More</a>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="card">
+                            <img src="Gemini_Generated_Image_j7g1a8j7g1a8j7g1.png" alt="Jane Smith" class="card-image">
+                            <h3>Jane Smith</h3>
+                            <p>The lorem text that contains header with having open functionality. Lorem dolor sit amet consectetur adipiscing elit.</p>
+                            <a href="#" class="card-btn">View More</a>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="card">
+                            <img src="Gemini_Generated_Image_xj72u7xj72u7xj72.png" alt="Alex Doe" class="card-image">
+                            <h3>Alex Doe</h3>
+                            <p>The lorem text that contains header with having open functionality. Lorem dolor sit amet consectetur adipiscing elit.</p>
+                            <a href="#" class="card-btn">View More</a>
+                        </div>
+                        <!-- Card 4 (for demonstration) -->
+                        <div class="card">
+                            <img src="https://placehold.co/120x120/007bff/fff?text=Sarah" alt="Sarah Connor" class="card-image">
+                            <h3>Sarah Connor</h3>
+                            <p>The lorem text that contains header with having open functionality. Lorem dolor sit amet consectetur adipiscing elit.</p>
+                            <a href="#" class="card-btn">View More</a>
+                        </div>
+                    </div>
+                    <span class="arrow arrow-right" id="next-btn">&#8250;</span>
+                </div>
+                <div class="pagination" id="pagination-dots"></div>
+            </div>
+        </section>
+    </main>
+
+
+
+
+
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; 2024 YourBrand. All Rights Reserved.</p>
+            <div class="social-links">
+                <a href="#">Facebook</a>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Functionality -->
+    <script>
+        const hamburger = document.getElementById('hamburger-menu');
+        const mobileNav = document.getElementById('mobile-nav');
+        const closeBtn = document.getElementById('close-menu');
+        
+        hamburger.addEventListener('click', () => {
+            mobileNav.classList.add('active');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            mobileNav.classList.remove('active');
+        });
+
+        // Carousel Functionality
+        const carousel = document.getElementById('carousel');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const paginationDots = document.getElementById('pagination-dots');
+        const cards = document.querySelectorAll('.card');
+
+        let currentIndex = 0;
+        const totalCards = cards.length;
+        const cardsPerView = window.innerWidth > 768 ? 3 : 1;
+
+        // Create pagination dots
+        const totalDots = Math.ceil(totalCards / cardsPerView);
+        for (let i = 0; i < totalDots; i++) {
+            const dot = document.createElement('span');
+            dot.classList.add('dot');
+            dot.dataset.index = i;
+            dot.addEventListener('click', () => {
+                currentIndex = i * cardsPerView;
+                updateCarousel();
+            });
+            paginationDots.appendChild(dot);
+        }
+
+        function updateCarousel() {
+            const offset = -currentIndex * (300 + 20); // Card width + gap
+            carousel.style.transform = `translateX(${offset}px)`;
+            
+            // Update active dot
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                if (index === Math.floor(currentIndex / cardsPerView)) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+        
+        prevBtn.addEventListener('click', () => {
+            currentIndex = Math.max(0, currentIndex - 1);
+            updateCarousel();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = Math.min(totalCards - cardsPerView, currentIndex + 1);
+            updateCarousel();
+        });
+
+        // Initial state
+        updateCarousel();
+    </script>
+</body>
+</html>
